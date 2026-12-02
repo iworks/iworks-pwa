@@ -108,6 +108,16 @@ A2HS is supported in all mobile browsers, except iOS web view. It's also support
 
 Project maintained on GitHub at [iworks/iworks-pwa](https://github.com/iworks/iworks-pwa).
 
+= 1.9.1 (2026-xx-xx) =
+* **New**: Share Target support — the installed app can appear in the system share dialog (`share_target` manifest member, [#16](https://github.com/iworks/iworks-pwa/issues/16)). Configure the HTTP method, action URL and accepted shared data (title, text, URL) in the settings. Filter: `iworks_pwa_share_target`.
+* **Update**: Updated the [iWorks Rate](https://github.com/iworks/iworks-rate) module to version 2.3.3.
+* **Fix**: WooCommerce integration — fixed a duplicated path segment in the integration include, which caused a PHP warning ("Failed to open stream") on sites running WooCommerce. [Fatal error with WooCommerce in iWorks PWA 1.9.0](https://wordpress.org/support/topic/fatal-error-with-woocommerce-in-iworks-pwa-1-9-0/). Props for [Boxerke](https://wordpress.org/support/users/boxerke/).
+* **Fix**: Manifest `display_override` is now emitted as an array, as required by the spec (browsers previously ignored it).
+* **Fix**: A failing precache URL no longer blocks service worker installation (precache is now best-effort per URL).
+* **Security**: JS string escaping in the generated service worker now handles backslashes, preventing code injection via exclude patterns.
+* **Security**: Removed `sslverify => false` from internal URL self-checks so TLS is properly verified.
+* **Security**: Added `manage_options` capability check to the notice-dismiss AJAX endpoint and `X-Content-Type-Options: nosniff` headers on all generated endpoints; the service worker is now served with `Cache-Control: no-cache` so updates propagate promptly.
+
 = 1.9.0 (2026-11-17) =
 * **New**: Runtime caching strategies — visited pages now work offline. Choose "Network first" (recommended), "Stale-while-revalidate" or "Cache first" for navigations; static assets (CSS, JS, images, fonts) are always served cache-first.
 * **New**: Exclude URLs from caching — one regular expression per line in the settings; matching URLs bypass the service worker completely.
@@ -115,7 +125,6 @@ Project maintained on GitHub at [iworks/iworks-pwa](https://github.com/iworks/iw
 * **New**: Site Health checks — HTTPS requirement, manifest reachability (including recommended 192x192/512x512 icons) and service worker reachability; PWA configuration added to Site Health's Info tab.
 * **New**: WooCommerce integration — cart, checkout, my-account pages, `wc-ajax`, `add-to-cart` and WooCommerce REST/API endpoints are excluded from service-worker caching to protect carts and logged-in states.
 * **Fix**: Manifest `display_override` is now emitted as an array, as required by the spec (browsers previously ignored it).
-* **Fix**: WooCommerce integration — fixed a duplicated path segment in the integration include, which caused a PHP warning ("Failed to open stream") on sites running WooCommerce. [Fatal error with WooCommerce in iWorks PWA 1.9.0](https://wordpress.org/support/topic/fatal-error-with-woocommerce-in-iworks-pwa-1-9-0/). Props for [Boxerke](https://wordpress.org/support/users/boxerke/).
 * **Fix**: A failing precache URL no longer blocks service worker installation (precache is now best-effort per URL).
 * **Security**: JS string escaping in the generated service worker now handles backslashes, preventing code injection via exclude patterns.
 * **Security**: Removed `sslverify => false` from internal URL self-checks so TLS is properly verified.

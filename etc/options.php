@@ -822,6 +822,65 @@ function iworks_pwa_options() {
 				'classes'           => array( 'regular-text' ),
 				'since'             => '1.7.6',
 			),
+			array(
+				'type'  => 'heading',
+				'label' => __( 'Share Target', 'iworks-pwa' ),
+				'since' => '1.10.0',
+			),
+			array(
+				'name'              => 'share_target_enabled',
+				'type'              => 'checkbox',
+				'th'                => __( 'Enable', 'iworks-pwa' ),
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+				'classes'           => array( 'switch-button' ),
+				'description'       => sprintf(
+					/* translators: 1: link to documentation */
+					__( 'Register this app as a share target, so it appears in the system share dialog of installed apps. The app must be installed to receive shared data. Read more in the %1$s documentation.', 'iworks-pwa' ),
+					'<a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/share_target" target="_blank">Mozilla Developer Network</a>'
+				),
+				'since'             => '1.10.0',
+			),
+			array(
+				'name'        => 'share_target_method',
+				'type'        => 'select',
+				'th'          => __( 'HTTP Method', 'iworks-pwa' ),
+				'description' => __( '"GET" passes shared data as URL query parameters and requires only a landing page. "POST" sends the data as a form submission and requires a service worker able to handle the request.', 'iworks-pwa' ),
+				'options'     => array(
+					'GET'  => _x( 'GET (query parameters)', 'share target method', 'iworks-pwa' ),
+					'POST' => _x( 'POST (form submission)', 'share target method', 'iworks-pwa' ),
+				),
+				'default'           => 'GET',
+				'sanitize_callback' => 'sanitize_text_field',
+				'since'             => '1.10.0',
+			),
+			array(
+				'name'        => 'share_target_action',
+				'type'        => 'text',
+				'th'          => __( 'Action URL', 'iworks-pwa' ),
+				'description'       => __( 'The URL opened when content is shared to this app. Shared data is appended as the "title", "text" and "url" query parameters (GET) or form fields (POST). Use a relative path like /share/ — leave empty for the home page.', 'iworks-pwa' ),
+				'default'     => '/',
+				'classes'           => array( 'regular-text', 'code' ),
+				'sanitize_callback' => 'esc_url_raw',
+				'since'             => '1.10.0',
+			),
+			array(
+				'name'        => 'share_target_params',
+				'type'        => 'checkbox_group',
+				'th'          => __( 'Accepted Shared Data', 'iworks-pwa' ),
+				'description' => __( 'Which kinds of shared content the app accepts. "Title" and "Text" map to the shared title and message, "URL" maps to a link included in the share. At least one must be selected.', 'iworks-pwa' ),
+				'options'     => array(
+					'title' => esc_html__( 'Title', 'iworks-pwa' ),
+					'text'  => esc_html__( 'Text', 'iworks-pwa' ),
+					'url'   => esc_html__( 'URL', 'iworks-pwa' ),
+				),
+				'defaults'    => array(
+					'title',
+					'text',
+					'url',
+				),
+				'since'       => '1.10.0',
+			),
 
 		),
 		'metaboxes'       => array(

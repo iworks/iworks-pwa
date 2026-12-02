@@ -218,6 +218,7 @@ msgid "Enable experimental features that are still in development. These feature
 msgstr ""
 
 #: etc/options.php:750
+#: etc/options.php:833
 msgid "Enable"
 msgstr ""
 
@@ -722,11 +723,11 @@ msgstr "Position"
 msgid "A2HS"
 msgstr "A2HS"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:547
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:617
 msgid "Short Name (PWA)"
 msgstr "Kurzname (PWA)"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:446
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:516
 msgid "PWA Shortcuts Menu"
 msgstr "PWA-Kontextmenü"
 
@@ -827,38 +828,38 @@ msgstr "Apple"
 msgid "PWA — easy way to Progressive Web App"
 msgstr ""
 
-#: etc/options.php:1067
+#: etc/options.php:1126
 msgid "WordPress Help Forum"
 msgstr "WordPress-Hilfeforum"
 
-#: etc/options.php:1067
+#: etc/options.php:1126
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/iworks-pwa/"
 msgstr "https://wordpress.org/support/plugin/iworks-pwa/"
 
-#: etc/options.php:1032
+#: etc/options.php:1091
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: etc/options.php:1032
+#: etc/options.php:1091
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/iworks-pwa/"
 msgstr "https://de.wordpress.org/plugins/iworks-pwa/"
 
-#: etc/options.php:1031
+#: etc/options.php:1090
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:1029
+#: etc/options.php:1088
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:835
+#: etc/options.php:894
 msgid "I love what I do!"
 msgstr "Ich liebe, was ich tue!"
 
-#: etc/options.php:829
-#: etc/options.php:1065
+#: etc/options.php:888
+#: etc/options.php:1124
 msgid "We are waiting for your message"
 msgstr ""
 
@@ -1046,4 +1047,60 @@ msgstr ""
 #. Description of the plugin
 #: iworks-pwa.php
 msgid "PLUGIN_TAGLINE"
+msgstr ""
+
+#: etc/options.php:827
+msgid "Share Target"
+msgstr ""
+
+#. translators: 1: link to documentation
+#: etc/options.php:839
+#, php-format
+msgid "Register this app as a share target, so it appears in the system share dialog of installed apps. The app must be installed to receive shared data. Read more in the %1$s documentation."
+msgstr ""
+
+#: etc/options.php:847
+msgid "HTTP Method"
+msgstr ""
+
+#: etc/options.php:848
+msgid "\"GET\" passes shared data as URL query parameters and requires only a landing page. \"POST\" sends the data as a form submission and requires a service worker able to handle the request."
+msgstr ""
+
+#: etc/options.php:850
+msgctxt "share target method"
+msgid "GET (query parameters)"
+msgstr ""
+
+#: etc/options.php:851
+msgctxt "share target method"
+msgid "POST (form submission)"
+msgstr ""
+
+#: etc/options.php:860
+msgid "Action URL"
+msgstr ""
+
+#: etc/options.php:870
+msgid "Accepted Shared Data"
+msgstr ""
+
+#: etc/options.php:871
+msgid "Which kinds of shared content the app accepts. \"Title\" and \"Text\" map to the shared title and message, \"URL\" maps to a link included in the share. At least one must be selected."
+msgstr ""
+
+#: etc/options.php:873
+msgid "Title"
+msgstr ""
+
+#: etc/options.php:874
+msgid "Text"
+msgstr ""
+
+#: etc/options.php:875
+msgid "URL"
+msgstr ""
+
+#: etc/options.php:861
+msgid "The URL opened when content is shared to this app. Shared data is appended as the \"title\", \"text\" and \"url\" query parameters (GET) or form fields (POST). Use a relative path like /share/ — leave empty for the home page."
 msgstr ""

@@ -272,6 +272,67 @@ class iWorks_PWA_manifest extends iWorks_PWA {
 	}
 
 	/**
+	 * Build the manifest `share_target` member.
+	 *
+	 * Returns an empty array when the feature is disabled or the
+	 * configuration is incomplete, so the member is omitted from the
+	 * manifest.
+	 *
+	 * @since 1.10.0
+	 *
+	 * @return array
+	 */
+	private function get_share_target() {
+		if ( ! $this->options->get_option( 'share_target_enabled' ) ) {
+			return array();
+		}
+		/**
+		 * accepted shared data — checkbox_group stored as array of keys
+		 */
+		$params = $this->options->get_option( 'share_target_params' );
+		if ( is_array( $params ) ) {
+			$params = array_map( 'sanitize_key', array_keys( $params ) );
+		} elseif ( is_string( $params ) && '' !== $params ) {
+			$params = array( sanitize_key( $params ) );
+		} else {
+			$params = array();
+		}
+		$allowed = array( 'title', 'text', 'url' );
+		$params  = array_values( array_intersect( $params, $allowed ) );
+		if ( empty( $params ) ) {
+			return array();
+		}
+		$params_structured = array();
+		foreach ( $params as $param ) {
+			$params_structured[ $param ] = $param;
+		}
+		/**
+		 * method — must be GET or POST
+		 */
+		$method = strtoupper( (string) $this->options->get_option( 'share_target_method' ) );
+		if ( ! in_array( $method, array( 'GET', 'POST' ), true ) ) {
+			$method = 'GET';
+		}
+		/**
+		 * action — relative URL, defaults to home
+		 */
+		$action = $this->options->get_option( 'share_target_action' );
+		if ( empty( $action ) || ! is_string( $action ) ) {
+			$action = '/';
+		}
+		$action = wp_make_link_relative( esc_url_raw( $action ) );
+		if ( empty( $action ) ) {
+			$action = '/';
+		}
+		$share_target = array(
+			'action' => $action,
+			'method' => $method,
+			'params' => $params_structured,
+		);
+		return apply_filters( 'iworks_pwa_share_target', $share_target );
+	}
+
+	/**
 	 * Build the list of regex patterns for URLs the service worker must never
 	 * handle (admin-defined plus filtered).
 	 *
@@ -392,6 +453,15 @@ class iWorks_PWA_manifest extends iWorks_PWA {
 			if ( ! empty( $this->options->get_option( 'experimental_display_override' ) ) ) {
 				$data['display_override'] = array( $this->options->get_option( 'experimental_display_override' ) );
 			}
+		}
+		/**
+		 * share_target
+		 *
+		 * @since 1.10.0
+		 */
+		$share_target = $this->get_share_target();
+		if ( ! empty( $share_target ) ) {
+			$data['share_target'] = $share_target;
 		}
 		/**
 		 * filter manifest data
