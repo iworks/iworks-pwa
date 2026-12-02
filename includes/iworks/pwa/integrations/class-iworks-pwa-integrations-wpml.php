@@ -31,6 +31,7 @@ class iWorks_PWA_Integrations_WPML extends iWorks_PWA_Integrations {
 		/**
 		 * set current lang
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook name, must stay verbatim.
 		$this->current_lang = apply_filters( 'wpml_current_language', null );
 	}
 
@@ -58,6 +59,7 @@ class iWorks_PWA_Integrations_WPML extends iWorks_PWA_Integrations {
 	 * @since 1.2.0
 	 */
 	public function wpml_register_single_string( $old, $value, $option ) {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook name, must stay verbatim.
 		do_action( 'wpml_register_single_string', 'iworks-pwa', $option, $value, false, $this->current_lang );
 	}
 
@@ -129,6 +131,7 @@ class iWorks_PWA_Integrations_WPML extends iWorks_PWA_Integrations {
 	 */
 	public function filter_get_configuration_name( $value ) {
 		return apply_filters(
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook name, must stay verbatim.
 			'wpml_translate_single_string',
 			$value,
 			'iworks-pwa',
@@ -144,6 +147,7 @@ class iWorks_PWA_Integrations_WPML extends iWorks_PWA_Integrations {
 	 */
 	public function filter_get_configuration_short_name( $value ) {
 		return apply_filters(
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook name, must stay verbatim.
 			'wpml_translate_single_string',
 			$value,
 			'iworks-pwa',
@@ -159,6 +163,7 @@ class iWorks_PWA_Integrations_WPML extends iWorks_PWA_Integrations {
 	 */
 	public function filter_get_configuration_description( $value ) {
 		return apply_filters(
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook name, must stay verbatim.
 			'wpml_translate_single_string',
 			$value,
 			'iworks-pwa',
@@ -174,6 +179,7 @@ class iWorks_PWA_Integrations_WPML extends iWorks_PWA_Integrations {
 	 */
 	public function filter_get_configuration_offline_page_content( $value ) {
 		return apply_filters(
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook name, must stay verbatim.
 			'wpml_translate_single_string',
 			$value,
 			'iworks-pwa',

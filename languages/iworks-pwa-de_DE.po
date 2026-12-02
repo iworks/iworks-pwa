@@ -723,11 +723,11 @@ msgstr "Position"
 msgid "A2HS"
 msgstr "A2HS"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:617
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:621
 msgid "Short Name (PWA)"
 msgstr "Kurzname (PWA)"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:516
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:520
 msgid "PWA Shortcuts Menu"
 msgstr "PWA-Kontextmenü"
 
@@ -994,7 +994,7 @@ msgstr ""
 msgid "We were unable to load the page you requested."
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:145
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:149
 msgid "Sorry!"
 msgstr "Entschuldigung!"
 

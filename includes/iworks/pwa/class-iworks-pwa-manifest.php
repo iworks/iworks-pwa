@@ -83,7 +83,11 @@ class iWorks_PWA_manifest extends iWorks_PWA {
 		wp_localize_script(
 			$this->get_name( __CLASS__ ),
 			'iworks_pwa',
-			apply_filters( 'wp_localize_script_iworks_pwa_manifest', $data )
+			apply_filters(
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- legacy public filter name, renaming is a breaking change.
+				'wp_localize_script_iworks_pwa_manifest',
+				$data
+			)
 		);
 	}
 

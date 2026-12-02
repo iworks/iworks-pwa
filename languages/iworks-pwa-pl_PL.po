@@ -1093,14 +1093,14 @@ msgstr "Jest dostępna nowa wersja."
 msgid "Refresh"
 msgstr "Odśwież"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:145
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:149
 msgid "Sorry!"
 msgstr "Przepraszamy!"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:516
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:520
 msgid "PWA Shortcuts Menu"
 msgstr "Menu kontekstowe PWA"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:617
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:621
 msgid "Short Name (PWA)"
 msgstr "Krótka nazwa (PWA)"
