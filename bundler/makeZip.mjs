@@ -12,6 +12,8 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  statSync,
+  writeFileSync,
 } from "node:fs";
 import archiver from "archiver";
 import { log } from "./consoleHelpers.mjs";
@@ -26,6 +28,21 @@ import { writeFileAtomic } from "./tools.mjs";
 import { spawnAsync } from "./spawnAsync.mjs";
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
+
+/**
+ * Recursively collect every directory under root (including root).
+ *
+ * @param {string} dir Directory to scan.
+ * @return {string[]} All directories, root included.
+ */
+function listDirs(dir) {
+  const out = [dir];
+  for (const entry of readdirSync(dir)) {
+    const p = join(dir, entry);
+    if (statSync(p).isDirectory()) out.push(...listDirs(p));
+  }
+  return out;
+}
 
 /**
  * Walk a directory, pruning heavyweight excluded dirs (.git, node_modules,
@@ -120,6 +137,18 @@ export async function makeZip(flavor) {
     replacePlaceholders(dest);
   }
   log(`makeZip — ${files.length} files staged for ${flavor}`, "i");
+
+  // index.php guards: every directory in the release gets one — generated,
+  // not copied, so coverage is guaranteed ("Silence is golden.").
+  let guards = 0;
+  for (const d of listDirs(stagingDir)) {
+    const guard = join(d, "index.php");
+    if (!existsSync(guard)) {
+      writeFileSync(guard, `<?php\n// Silence is golden.\n`);
+      guards++;
+    }
+  }
+  log(`makeZip — ${guards} index.php guards generated`, "i");
 
   // Zip (level 9), wrapper folder {name}/ inside.
   await new Promise((resolveZip, rejectZip) => {
