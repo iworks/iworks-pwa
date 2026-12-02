@@ -34,3 +34,6 @@ tests/php/.phpunit.result.cache
 plugin-check.log
 .playwright-mcp/
 o
+
+# Composer
+/vendor/

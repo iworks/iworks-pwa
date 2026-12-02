@@ -70,11 +70,15 @@ function pcpOptions() {
  *
  * @param {string} flavor "wporg" or "github".
  */
-async function build(flavor) {
+async function build(flavor, skipTests = false) {
   const start = Date.now();
   try {
-    const steps = flavor === "wporg" ? 7 : 6;
+    const steps = flavor === "wporg" ? (skipTests ? 7 : 8) : skipTests ? 6 : 7;
     const bar = new ProgressBar(steps);
+    if (!skipTests) {
+      bar.tick("tests");
+      await test(true);
+    }
     bar.tick("clean");
     await cleanTemp();
     bar.tick("prettier");
@@ -175,16 +179,15 @@ function dev() {
 /**
  * PHPUnit (grunt `test` parity, jshint dropped).
  */
-async function test() {
+async function test(useDots = false) {
   const bin = existsSync(join(root, "vendor/bin/phpunit"))
     ? join(root, "vendor/bin/phpunit")
     : "phpunit";
-  const result = await spawnAsync(
-    bin,
-    ["--configuration", "tests/php/phpunit.xml", "--colors=always"],
-    "PHPUnit",
-    false,
-  );
+  const args = ["--configuration", "tests/php/phpunit.xml", "--colors=always"];
+  if (!useDots) {
+    args.push("--testdox");
+  }
+  const result = await spawnAsync(bin, args, "PHPUnit", false);
   if (result.stdout.trim()) {
     console.log(result.stdout.trim());
   }
@@ -289,8 +292,9 @@ const modes = {
       (await import("./pipelines.mjs")).buildCss(),
     ),
   build: async () => {
-    await build("github");
-    await build("wporg");
+    await test(true);
+    await build("github", true);
+    await build("wporg", true);
   },
   "build:wporg": () => build("wporg"),
   "build:github": () => build("github"),

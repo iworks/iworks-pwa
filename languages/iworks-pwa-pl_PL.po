@@ -2,19 +2,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Plugins - PWA — easy way to Progressive Web App - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iworks-pwa\n"
-"POT-Creation-Date: 2026-12-02T11:41:43+00:00\n"
-"PO-Revision-Date: 2026-12-02 14:14+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02T11:41:43+00:00\n"
+"PO-Revision-Date: 2026-12-02 14:14+0100\n"
+"Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
 #. Plugin Name of the plugin
-#: iworks-pwa.php includes/iworks/pwa/class-iworks-pwa-administrator.php:298
+#: iworks-pwa.php
+#: includes/iworks/pwa/class-iworks-pwa-administrator.php:298
 #: includes/iworks/pwa/class-iworks-pwa-administrator.php:325
 msgid "PWA — easy way to Progressive Web App"
 msgstr "PWA — prosta droga do Progresywnej Aplikacji Internetowej"
@@ -58,7 +59,8 @@ msgstr "Najczęściej zadawane pytania"
 msgid "Progressive Web Application - Configuration"
 msgstr "Progresywna aplikacja internetowa - konfiguracja"
 
-#: etc/options.php:13 includes/iworks/class-iworks-pwa.php:1036
+#: etc/options.php:13
+#: includes/iworks/class-iworks-pwa.php:1036
 #: includes/iworks/class-iworks-pwa.php:1068
 #: includes/iworks/class-iworks-pwa.php:1149
 #: includes/iworks/class-iworks-pwa.php:1195
@@ -86,7 +88,8 @@ msgstr "Krótka nazwa aplikacji"
 msgid "Used when there is insufficient space to display the full name of the application. 15 characters or less."
 msgstr "Używane, gdy nie ma wystarczającej ilości miejsca, aby wyświetlić pełną nazwę aplikacji. 15 znaków lub mniej."
 
-#: etc/options.php:48 etc/options.php:760
+#: etc/options.php:48
+#: etc/options.php:760
 msgid "Description"
 msgstr "Opis"
 
@@ -260,11 +263,13 @@ msgstr "Treść strony przy braku połączenia"
 msgid "This content will be displayed when the user is offline and the requested page is not available in the cache. You can use plain text or HTML. This is your opportunity to provide helpful information or navigation options to users when they lose their internet connection."
 msgstr "Zawartość będzie wyświetlana, gdy użytkownik jest offline, a żądana strona nie jest dostępna w pamięci podręcznej. Możesz użyć zwykłego tekstu lub HTML. Jest to szansa na dostarczenie użytkownikom pomocnych informacji lub opcji nawigacji, gdy utracą połączenie z Internetem."
 
-#: etc/options.php:167 includes/iworks/class-iworks-pwa.php:720
+#: etc/options.php:167
+#: includes/iworks/class-iworks-pwa.php:720
 msgid "We were unable to load the page you requested."
 msgstr "Nie możemy załadować strony o którą pytano."
 
-#: etc/options.php:170 includes/iworks/class-iworks-pwa.php:723
+#: etc/options.php:170
+#: includes/iworks/class-iworks-pwa.php:723
 msgid "Please check your network connection and try again."
 msgstr "Sprawdź swoje połączenie internetowe i spróbuj ponownie."
 
@@ -458,7 +463,8 @@ msgstr "Stopka"
 msgid "Button Text"
 msgstr "Tekst przycisku"
 
-#: etc/options.php:294 includes/iworks/pwa/class-iworks-pwa-frontend.php:164
+#: etc/options.php:294
+#: includes/iworks/pwa/class-iworks-pwa-frontend.php:164
 msgid "Add to home screen"
 msgstr "Dodaj do ekranu startowego"
 
@@ -661,7 +667,8 @@ msgstr "iPhone 5"
 msgid "640px &#10005; 1136px"
 msgstr "640px &#10005; 1136px"
 
-#: etc/options.php:622 etc/options.php:638
+#: etc/options.php:622
+#: etc/options.php:638
 msgid "iPhone 14 Pro"
 msgstr "iPhone 14 Pro"
 
@@ -729,7 +736,8 @@ msgstr "Musi to być obraz PNG. Powinien mieć dokładnie 310x150px."
 msgid "Experimental"
 msgstr "Eksperymentalne"
 
-#: etc/options.php:750 etc/options.php:833
+#: etc/options.php:750
+#: etc/options.php:833
 msgid "Enable"
 msgstr "Włącz"
 
@@ -863,7 +871,8 @@ msgstr "Tekst"
 msgid "URL"
 msgstr "Adres URL"
 
-#: etc/options.php:888 etc/options.php:1124
+#: etc/options.php:888
+#: etc/options.php:1124
 msgid "We are waiting for your message"
 msgstr "Czekamy na twoją wiadomość"
 
