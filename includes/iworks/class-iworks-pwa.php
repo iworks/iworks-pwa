@@ -704,7 +704,7 @@ abstract class iWorks_PWA {
 			 * @since 1.9.0
 			 */
 			if ( preg_match( '/woocommerce\.php$/', $plugin ) ) {
-				include_once $root . '/integrations/class-iworks-pwa-integrations-woocommerce.php';
+				include_once $root . '/class-iworks-pwa-integrations-woocommerce.php';
 				new iWorks_PWA_Integrations_WooCommerce( $this->options );
 			}
 		}
