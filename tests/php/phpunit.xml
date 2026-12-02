@@ -12,6 +12,7 @@
 			<file>TestManifestShareTargetTest.php</file>
 			<file>TestSecurityFieldsTest.php</file>
 			<file>TestTextFieldsSecurityTest.php</file>
+			<file>TestImageFieldsSecurityTest.php</file>
 		</testsuite>
 	</testsuites>
 </phpunit>

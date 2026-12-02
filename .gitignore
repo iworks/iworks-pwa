@@ -37,3 +37,7 @@ o
 
 # Composer
 /vendor/
+
+# PHPUnit test runtime artifacts
+/tests/php/data/
+/tests/php/.phpunit.result.cache
