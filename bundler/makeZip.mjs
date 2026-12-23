@@ -120,7 +120,12 @@ function replacePlaceholders(file) {
 export async function makeZip(flavor) {
   const versionDir = join(root, config.releaseDir, flavor, config.version);
   const stagingDir = join(versionDir, config.name);
-  const zipPath = join(root, config.releaseDir, flavor, `${config.name}.zip`);
+  const zipPath = join(
+    root,
+    config.releaseDir,
+    flavor,
+    `${config.name}.${config.version}.zip`,
+  );
 
   // Clean previous build (grunt clean:wporg/github).
   rmSync(versionDir, { recursive: true, force: true });

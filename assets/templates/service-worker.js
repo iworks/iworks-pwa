@@ -144,6 +144,13 @@ async function strategyCacheFirst(request) {
 }
 
 self.addEventListener('install', (event) => {
+	/**
+	 * Activate immediately instead of waiting for all tabs to close:
+	 * updates must roll out automagically, without any user interaction.
+	 * Safe by design — navigations are network-first and asset URLs are
+	 * versioned, so pages running during the swap reload fresh content.
+	 */
+	event.waitUntil(self.skipWaiting());
 	event.waitUntil((async () => {
 		const cache = await caches.open(CACHE_NAME);
 		/**

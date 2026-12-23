@@ -7,8 +7,8 @@
  *   js            — JS bundles only (concat + minify)
  *   css           — CSS pipeline only (sass + concat + minify)
  *   build         — both flavors: build:github + build:wporg (+ Plugin Check)
- *   build:wporg   — production build → release/wporg/{name}.zip
- *   build:github  — production build + .mo → release/github/{name}.zip
+ *   build:wporg   — production build → release/wporg/{name}.{version}.zip
+ *   build:github  — production build + .mo → release/github/{name}.{version}.zip
  *   make-pot      — translations only (.pot + .po update)
  *   test          — PHPUnit (tests/php/phpunit.xml)
  *   pcp           — Plugin Check on the wporg build (builds it first if missing)
@@ -250,7 +250,12 @@ async function updateLibraries() {
  * it is missing, then runs the check against the staged release.
  */
 async function pcp() {
-  const zipPath = join(root, config.releaseDir, "wporg", `${config.name}.zip`);
+  const zipPath = join(
+    root,
+    config.releaseDir,
+    "wporg",
+    `${config.name}.${config.version}.zip`,
+  );
   if (!existsSync(zipPath)) {
     log("pcp — no wporg ZIP found, building first…", "i");
     await build("wporg");
