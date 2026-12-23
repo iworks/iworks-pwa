@@ -13,6 +13,7 @@
 			<file>TestSecurityFieldsTest.php</file>
 			<file>TestTextFieldsSecurityTest.php</file>
 			<file>TestImageFieldsSecurityTest.php</file>
+			<file>TestServiceWorkerAdminExemptionTest.php</file>
 		</testsuite>
 	</testsuites>
 </phpunit>

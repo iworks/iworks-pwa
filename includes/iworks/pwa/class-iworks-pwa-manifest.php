@@ -282,7 +282,7 @@ class iWorks_PWA_manifest extends iWorks_PWA {
 	 * configuration is incomplete, so the member is omitted from the
 	 * manifest.
 	 *
-	 * @since 1.10.0
+	 * @since 1.9.1
 	 *
 	 * @return array
 	 */
@@ -461,7 +461,7 @@ class iWorks_PWA_manifest extends iWorks_PWA {
 		/**
 		 * share_target
 		 *
-		 * @since 1.10.0
+		 * @since 1.9.1
 		 */
 		$share_target = $this->get_share_target();
 		if ( ! empty( $share_target ) ) {
