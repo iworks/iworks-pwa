@@ -8,6 +8,7 @@
  */
 
 import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   cpSync,
   existsSync,
@@ -19,7 +20,7 @@ import { relative } from "node:path";
 import { log } from "./consoleHelpers.mjs";
 import { spawnAsync } from "./spawnAsync.mjs";
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /**
  * Parse Plugin Check CSV output into row objects (file, line, column, type,

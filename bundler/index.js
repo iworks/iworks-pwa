@@ -180,10 +180,19 @@ function dev() {
  * PHPUnit (grunt `test` parity, jshint dropped).
  */
 async function test(useDots = false) {
-  const bin = existsSync(join(root, "vendor/bin/phpunit"))
-    ? join(root, "vendor/bin/phpunit")
-    : "phpunit";
-  const args = ["--configuration", "tests/php/phpunit.xml", "--colors=always"];
+  // Prefer the pure-PHP phpunit entry point run through `php`: the
+  // vendor/bin/phpunit shim is an extensionless shell script that cmd.exe
+  // cannot execute on Windows.
+  const phpunitPhp = join(root, "vendor/phpunit/phpunit/phpunit");
+  const bin = existsSync(phpunitPhp) ? "php" : "phpunit";
+  const args = existsSync(phpunitPhp)
+    ? [
+        phpunitPhp,
+        "--configuration",
+        "tests/php/phpunit.xml",
+        "--colors=always",
+      ]
+    : ["--configuration", "tests/php/phpunit.xml", "--colors=always"];
   if (!useDots) {
     args.push("--testdox");
   }

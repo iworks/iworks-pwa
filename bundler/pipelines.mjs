@@ -19,8 +19,9 @@ import {
   prettierSources,
   cleanGlob,
 } from "./tools.mjs";
+import { fileURLToPath } from "node:url";
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /**
  * Version banner used by every built asset (grunt concat/uglify/cssmin parity).

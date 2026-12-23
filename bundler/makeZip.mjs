@@ -4,6 +4,7 @@
  */
 
 import { dirname, join, relative, extname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   createWriteStream,
   existsSync,
@@ -27,7 +28,7 @@ import {
 import { writeFileAtomic } from "./tools.mjs";
 import { spawnAsync } from "./spawnAsync.mjs";
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /**
  * Recursively collect every directory under root (including root).
@@ -66,7 +67,9 @@ function walk(dir, base = dir) {
     if (entry.isDirectory()) {
       out.push(...walk(full, base));
     } else {
-      out.push(relative(base, full));
+      // Normalize to forward slashes: Bun.Glob patterns match "/"
+      // on every platform, while relative() returns "\" on Windows.
+      out.push(relative(base, full).split("\\").join("/"));
     }
   }
   return out;

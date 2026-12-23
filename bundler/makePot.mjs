@@ -4,12 +4,13 @@
  */
 
 import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { log } from "./consoleHelpers.mjs";
 import { config } from "./config.mjs";
 import { spawnAsync } from "./spawnAsync.mjs";
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const WP_CLI_URL =
   "https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar";
 
@@ -22,13 +23,19 @@ async function ensureWpCli() {
     return phar;
   }
   log("wp-cli.phar not found — downloading…", "w");
-  const result = await spawnAsync(
-    "curl",
-    ["-sSfL", WP_CLI_URL, "-o", config.wpCli],
-    "wp-cli download",
-    false,
-  );
-  if (result.code !== 0 || !existsSync(phar)) {
+  try {
+    // Native fetch instead of curl: no external binary required, and
+    // the same behavior on Linux, macOS and Windows.
+    const response = await fetch(WP_CLI_URL);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const buffer = Buffer.from(await response.arrayBuffer());
+    writeFileSync(join(root, config.wpCli), buffer);
+  } catch (error) {
+    log(`download failed: ${error.message}`, "w");
+  }
+  if (!existsSync(phar)) {
     const err = new Error(
       "wp-cli.phar is missing and the download failed. Download it manually from https://wp-cli.org/ and place it in the project root.",
     );
