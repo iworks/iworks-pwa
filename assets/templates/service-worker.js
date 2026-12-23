@@ -23,6 +23,17 @@ const ASSET_EXTENSIONS = [
  * @return {boolean} True when the request should bypass the worker.
  */
 function isExcluded(url) {
+	/**
+	 * Never intercept the authenticated WordPress surfaces: admin screens,
+	 * admin-ajax.php and the login page. They are user- and session-specific,
+	 * must never be served from (or stored in) the PWA cache.
+	 */
+	if (url.pathname.startsWith('/wp-admin/') || url.pathname.startsWith('/wp-login.php')) {
+		return true;
+	}
+	if (url.pathname.endsWith('/admin-ajax.php') || 'admin-ajax.php' === url.pathname) {
+		return true;
+	}
 	for (const pattern of EXCLUDED_PATTERNS) {
 		if (url.pathname.match(pattern) || url.href.match(pattern)) {
 			return true;
