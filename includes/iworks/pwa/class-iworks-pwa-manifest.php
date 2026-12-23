@@ -77,6 +77,7 @@ class iWorks_PWA_manifest extends iWorks_PWA {
 				)
 			),
 			'root'             => $this->url . '/assets/pwa/',
+			'isAdmin'          => is_admin(),
 			'updateMessage'    => apply_filters( 'iworks_pwa_update_toast_message', __( 'New version available.', 'iworks-pwa' ) ),
 			'updateButtonLabel' => apply_filters( 'iworks_pwa_update_toast_button_label', __( 'Refresh', 'iworks-pwa' ) ),
 		);

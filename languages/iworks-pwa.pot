@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T15:06:06+00:00\n"
+"POT-Creation-Date: 2026-12-23T10:52:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iworks-pwa\n"
@@ -1086,22 +1086,22 @@ msgstr ""
 msgid "Server rewrite rule for \"%s\" request"
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:80
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:81
 msgid "New version available."
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:81
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:82
 msgid "Refresh"
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:149
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:150
 msgid "Sorry!"
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:520
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:521
 msgid "PWA Shortcuts Menu"
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:621
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:622
 msgid "Short Name (PWA)"
 msgstr ""

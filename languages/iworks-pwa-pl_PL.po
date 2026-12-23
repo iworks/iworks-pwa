@@ -69,11 +69,11 @@ msgstr "Zarejestruj aplikację jako miejsce docelowe udostępniania, żeby pojaw
 msgid "Share Target"
 msgstr "Udostępnij cel"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:81
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:82
 msgid "Refresh"
 msgstr "Odśwież"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:80
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:81
 msgid "New version available."
 msgstr "Jest dostępna nowa wersja."
 
@@ -779,11 +779,11 @@ msgstr "Położenie"
 msgid "A2HS"
 msgstr "A2HS"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:621
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:622
 msgid "Short Name (PWA)"
 msgstr "Krótka nazwa (PWA)"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:520
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:521
 msgid "PWA Shortcuts Menu"
 msgstr "Menu kontekstowe PWA"
 
@@ -1050,7 +1050,7 @@ msgstr "Sprawdź swoje połączenie internetowe i spróbuj ponownie."
 msgid "We were unable to load the page you requested."
 msgstr "Nie możemy załadować strony o którą pytano."
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:149
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:150
 msgid "Sorry!"
 msgstr "Przepraszamy!"
 

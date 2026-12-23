@@ -69,11 +69,11 @@ msgstr ""
 msgid "Share Target"
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:81
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:82
 msgid "Refresh"
 msgstr ""
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:80
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:81
 msgid "New version available."
 msgstr ""
 
@@ -779,11 +779,11 @@ msgstr "Positie"
 msgid "A2HS"
 msgstr "A2HS"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:621
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:622
 msgid "Short Name (PWA)"
 msgstr "Korte naam (PWA)"
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:520
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:521
 msgid "PWA Shortcuts Menu"
 msgstr ""
 
@@ -1050,7 +1050,7 @@ msgstr "Controleer je verbinding en probeer het nogmaals."
 msgid "We were unable to load the page you requested."
 msgstr "We konden de pagina die je hebt aangevraagd niet laden."
 
-#: includes/iworks/pwa/class-iworks-pwa-manifest.php:149
+#: includes/iworks/pwa/class-iworks-pwa-manifest.php:150
 msgid "Sorry!"
 msgstr "Sorry!"
 

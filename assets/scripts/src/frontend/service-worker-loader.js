@@ -1,4 +1,26 @@
 if ("serviceWorker" in navigator) {
+  /**
+   * Admin pages always auto-activate a waiting worker: an admin must not
+   * work behind an outdated service worker (e.g. one that still intercepts
+   * wp-admin requests).
+   */
+  function is_admin_page() {
+    return (
+      window.iworks_pwa.isAdmin ||
+      "/wp-admin/" === location.pathname.slice(0, 9)
+    );
+  }
+  /**
+   * Activate a waiting worker and reload once it takes control.
+   */
+  function activate(worker) {
+    worker.addEventListener("statechange", function () {
+      if ("activated" === worker.state) {
+        window.location.reload();
+      }
+    });
+    worker.postMessage({ type: "SKIP_WAITING" });
+  }
   navigator.serviceWorker
     .register(window.iworks_pwa.serviceWorkerUri)
     .then(function (reg) {
@@ -22,12 +44,7 @@ if ("serviceWorker" in navigator) {
           if (!worker) {
             return;
           }
-          worker.addEventListener("statechange", function () {
-            if ("activated" === worker.state) {
-              window.location.reload();
-            }
-          });
-          worker.postMessage({ type: "SKIP_WAITING" });
+          activate(worker);
           container.remove();
         });
         container.appendChild(message);
@@ -35,6 +52,10 @@ if ("serviceWorker" in navigator) {
         document.body.appendChild(container);
       }
       if (reg.waiting && navigator.serviceWorker.controller) {
+        if (window.iworks_pwa.autoUpdate || is_admin_page()) {
+          activate(reg.waiting);
+          return;
+        }
         showUpdateToast(reg.waiting);
       }
       reg.addEventListener("updatefound", function () {
@@ -47,6 +68,10 @@ if ("serviceWorker" in navigator) {
             "installed" === installing.state &&
             navigator.serviceWorker.controller
           ) {
+            if (window.iworks_pwa.autoUpdate || is_admin_page()) {
+              activate(installing);
+              return;
+            }
             showUpdateToast(installing);
           }
         });

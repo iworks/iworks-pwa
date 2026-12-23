@@ -110,6 +110,7 @@ Project maintained on GitHub at [iworks/iworks-pwa](https://github.com/iworks/iw
 
 = 1.9.2 (2026-xx-xx) =
 * **Fix**: The service worker no longer intercepts requests to `wp-admin` pages, `admin-ajax.php` and the login page. These are session-specific and must never be served from the cache (previously, e.g. editing a WPML translation showed service worker activity in the admin area).
+* **Update**: On wp-admin pages a waiting service worker update is now activated automatically (with a single page reload) instead of showing the "Refresh" toast, so admins never work behind an outdated service worker. The toast behavior on the frontend is unchanged.
 
 = 1.9.1 (2026-12-02) =
 * **New**: Share Target support — the installed app can appear in the system share dialog (`share_target` manifest member, [#16](https://github.com/iworks/iworks-pwa/issues/16)). Configure the HTTP method, action URL and accepted shared data (title, text, URL) in the settings. Filter: `iworks_pwa_share_target`.
